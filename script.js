@@ -9,11 +9,11 @@ function getComputerChoice() {
         }
     }
     if (result == 0) {
-        return "rock";
+        return alert("computer picks rock");
     } else if (result == 1) {
-        return "paper";
+        return alert("computer picks paper");
     } else if (result == 2) {
-        return "scissor";
+        return alert("computer picks scissor");
     }
 }
 
@@ -22,22 +22,43 @@ function getHumanChoice() {
     return choice;
 }
 
+const humanSelect = getHumanChoice();
+const computerSelect = getComputerChoice();
+let round = 0;
 let humanScore = 0;
 let computerScore = 0;
 
-function playRound(humanChoice, computerChoice){
-    if (getHumanChoice() == "rock" && getComputerChoice() == "paper") {
+function playRound(humanChoice, computerChoice) {
+    if (humanChoice == "rock" && computerChoice == "scissor") {
         humanScore++;
-        console.log("you win!");
-    }else if (getHumanChoice() == "paper" && getComputerChoice() == "scissor") {
+        console.log("you win a point");
+    }else if (humanChoice == "paper" && computerChoice == "scissor") {
         humanScore++;
-        console.log("you win!");
-    }else if (getHumanChoice() == "scissor" && getComputerChoice() == "paper") {
+        console.log("you win a point");
+    }else if (humanChoice == "scissor" && computerChoice == "paper") {
         humanScore++;
-        console.log("you win!");
-    }else 
+        console.log("you win a point");
+    }else if (humanChoice == computerChoice) {
+        console.log("draw");
+    }else {
+        computerScore++;
+        console.log("computer gets a point");
+    }
+
 }
 
-console.log(getComputerChoice())
-console.log(getHumanChoice())
-console.log(playRound(getHumanChoice(), getComputerChoice()));
+function playGame(){
+    while (round <= 2) {
+        if (humanScore == 3) {
+            console.log("You Win!");
+            round = 3;
+        }else if(computerScore == 3) {
+            console.log("Computer Win!");
+            round = 3;
+        }else {
+            playRound(getHumanChoice(), 'scissor');
+        }
+    }
+}
+
+playGame();
