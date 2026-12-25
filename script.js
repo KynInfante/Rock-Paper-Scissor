@@ -32,7 +32,7 @@ function playRound(humanChoice, computerChoice) {
     if (humanChoice == "rock" && computerChoice == "scissor") {
         humanScore++;
         console.log("you win a point");
-    }else if (humanChoice == "paper" && computerChoice == "scissor") {
+    }else if (humanChoice == "paper" && computerChoice == "rock") {
         humanScore++;
         console.log("you win a point");
     }else if (humanChoice == "scissor" && computerChoice == "paper") {
