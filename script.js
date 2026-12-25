@@ -8,7 +8,6 @@ function getComputerChoice() {
             result = result + 1;
         }
     }
-
     if (result == 0) {
         return "rock";
     } else if (result == 1) {
@@ -19,17 +18,26 @@ function getComputerChoice() {
 }
 
 function getHumanChoice() {
-    let choice = prompt("Rock, Paper, or Scissor");
-    if (choice == "Rock") {
-        return "rock";
-    } else if (choice == "Paper") {
-        return "paper";
-    } else if (choice == "Scissor") {
-        return "scissor";
-    }
+    let choice = prompt("Rock, Paper, or Scissor").toLowerCase();
     return choice;
+}
+
+let humanScore = 0;
+let computerScore = 0;
+
+function playRound(humanChoice, computerChoice){
+    if (getHumanChoice() == "rock" && getComputerChoice() == "paper") {
+        humanScore++;
+        console.log("you win!");
+    }else if (getHumanChoice() == "paper" && getComputerChoice() == "scissor") {
+        humanScore++;
+        console.log("you win!");
+    }else if (getHumanChoice() == "scissor" && getComputerChoice() == "paper") {
+        humanScore++;
+        console.log("you win!");
+    }else 
 }
 
 console.log(getComputerChoice())
 console.log(getHumanChoice())
-
+console.log(playRound(getHumanChoice(), getComputerChoice()));
